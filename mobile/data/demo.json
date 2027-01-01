@@ -1,0 +1,138 @@
+{
+  "mode": "demo",
+  "asOf": "2027-01-01T00:00:00Z",
+  "assets": [
+    {
+      "symbol": "AAPL",
+      "name": "Apple",
+      "category": "stock",
+      "price": 205.4,
+      "change": 1.12,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft",
+      "category": "stock",
+      "price": 416.25,
+      "change": 0.73,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA",
+      "category": "stock",
+      "price": 142.1,
+      "change": -1.42,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "category": "crypto",
+      "price": 64250,
+      "change": 2.35,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "category": "crypto",
+      "price": 3120,
+      "change": -0.64,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "EUR/USD",
+      "name": "Euro / US dollar",
+      "category": "fx",
+      "price": 1.08,
+      "change": 0.18,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "US10Y-DEMO",
+      "name": "US bond proxy (demo)",
+      "category": "bond",
+      "price": 98.75,
+      "change": 0.21,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "GOLD-DEMO",
+      "name": "Gold proxy (demo)",
+      "category": "commodity",
+      "price": 188.7,
+      "change": -0.24,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "SP500-DEMO",
+      "name": "S&P 500 proxy (demo)",
+      "category": "index",
+      "price": 521.15,
+      "change": 0.48,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "AXP",
+      "name": "American Express",
+      "category": "stock",
+      "price": 288.25,
+      "change": -0.18,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "GOOG",
+      "name": "Alphabet Class C",
+      "category": "stock",
+      "price": 190.4,
+      "change": 0.65,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet Class A",
+      "category": "stock",
+      "price": 188.9,
+      "change": 0.61,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "KO",
+      "name": "Coca-Cola",
+      "category": "stock",
+      "price": 72.2,
+      "change": 0.22,
+      "source": "Synthetic training data"
+    },
+    {
+      "symbol": "BAC",
+      "name": "Bank of America",
+      "category": "stock",
+      "price": 45.2,
+      "change": -0.35,
+      "source": "Synthetic training data"
+    }
+  ],
+  "news": [
+    {
+      "category": "Macro",
+      "title": "Training scenario: central bank rate outlook",
+      "summary": "Practice identifying how changing rate expectations can affect equities, currency pairs and bond prices.",
+      "source": "Fictional educational scenario"
+    },
+    {
+      "category": "Equities",
+      "title": "Training scenario: corporate earnings surprise",
+      "summary": "Compare the effect of earnings and guidance on an individual stock and its sector.",
+      "source": "Fictional educational scenario"
+    },
+    {
+      "category": "Crypto",
+      "title": "Training scenario: digital assets face higher volatility",
+      "summary": "Consider position sizing, liquidity and drawdown before placing a virtual order.",
+      "source": "Fictional educational scenario"
+    }
+  ]
+}

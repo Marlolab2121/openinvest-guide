@@ -2,7 +2,7 @@
 
 Open-source market literacy dashboard and paper-trading simulator.
 
-**Status:** v0.2.0 early prototype. Official reference-rate and news collection is separate from the synthetic trading sandbox. The latest source briefing is published by a scheduled GitHub Actions workflow. No live stock or cryptocurrency execution prices or production service are claimed.
+**Status:** v0.3 mobile beta — [installable OpenInvest Guide](https://openinvest-guide.plumpdandelion1024.chatgpt.site). The deployed PWA is documented in [mobile/](mobile/README.md); the root static prototype remains available. The latest source briefing is published by a scheduled GitHub Actions workflow. Trading prices are synthetic; no live stock or cryptocurrency execution prices are claimed.
 
 ## Why this project exists
 
@@ -43,7 +43,7 @@ Currency reference rates from the European Central Bank and Bank of Russia, US T
 
 Seven educational model allocations: defensive, balanced, aggressive, quality/value style, multi-asset style, a historical selected-holdings Berkshire 13F model, and a 60/40 proxy model based on the published iShares AOR target. They can be applied to a fresh synthetic portfolio, with fractional orders and a cash allocation. They are not complete or current manager holdings, are not personalized, and may lose value. Sources and calculation limitations are documented in [STRATEGIES.md](STRATEGIES.md).
 
-[Community discussion](https://github.com/Marlolab2121/openinvest-guide/issues/1) is a real public GitHub comment thread (GitHub login required). It is not a real-time in-app chat. Authentication, moderation and an integrated community are planned. No users or activity levels are claimed.
+[Community discussion](https://github.com/Marlolab2121/openinvest-guide/issues/1) is a real public GitHub comment thread (GitHub login required). It is not a real-time in-app chat. The hosted mobile beta additionally includes an authenticated server-backed discussion board with topic filters and reporting. No users or activity levels are claimed.
 
 ## Data policy
 

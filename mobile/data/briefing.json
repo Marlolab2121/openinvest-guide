@@ -1,0 +1,844 @@
+{
+  "schema": 1,
+  "generatedAt": "2027-01-01T14:55:42.297857+00:00",
+  "sources": {
+    "ecb": {
+      "name": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "status": "available",
+      "date": "2026-12-31",
+      "values": [
+        {
+          "symbol": "EUR/USD",
+          "value": 1.0585,
+          "unit": "USD per EUR",
+          "change": -0.1132,
+          "changeUnit": "%",
+          "date": "2026-12-31",
+          "previousDate": "2026-12-30"
+        },
+        {
+          "symbol": "EUR/GBP",
+          "value": 0.833,
+          "unit": "GBP per EUR",
+          "change": -0.1774,
+          "changeUnit": "%",
+          "date": "2026-12-31",
+          "previousDate": "2026-12-30"
+        },
+        {
+          "symbol": "EUR/JPY",
+          "value": 172.11,
+          "unit": "JPY per EUR",
+          "change": -0.0697,
+          "changeUnit": "%",
+          "date": "2026-12-31",
+          "previousDate": "2026-12-30"
+        },
+        {
+          "symbol": "EUR/CHF",
+          "value": 0.9209,
+          "unit": "CHF per EUR",
+          "change": -0.0109,
+          "changeUnit": "%",
+          "date": "2026-12-31",
+          "previousDate": "2026-12-30"
+        },
+        {
+          "symbol": "EUR/CNY",
+          "value": 7.0565,
+          "unit": "CNY per EUR",
+          "change": -0.0467,
+          "changeUnit": "%",
+          "date": "2026-12-31",
+          "previousDate": "2026-12-30"
+        }
+      ],
+      "note": "Official reference rates; percentage changes calculated by OpenInvest Guide between two published dates. Not execution quotes."
+    },
+    "cbr": {
+      "name": "Bank of Russia",
+      "url": "https://www.cbr.ru/currency_base/daily/",
+      "status": "available",
+      "date": "2026-12-31",
+      "values": [
+        {
+          "symbol": "USD/RUB",
+          "value": 83.0028,
+          "unit": "RUB per USD",
+          "change": null,
+          "changeUnit": "%",
+          "date": "2026-12-31",
+          "previousDate": null
+        },
+        {
+          "symbol": "EUR/RUB",
+          "value": 88.4976,
+          "unit": "RUB per EUR",
+          "change": null,
+          "changeUnit": "%",
+          "date": "2026-12-31",
+          "previousDate": null
+        },
+        {
+          "symbol": "CNY/RUB",
+          "value": 12.4264,
+          "unit": "RUB per CNY",
+          "change": null,
+          "changeUnit": "%",
+          "date": "2026-12-31",
+          "previousDate": null
+        }
+      ],
+      "note": "Official rates in RUB per one unit (normalized by OpenInvest Guide). The date is the effective date, which may be ahead of the generation date. Not executable exchange prices."
+    },
+    "treasury": {
+      "name": "U.S. Treasury",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
+      "status": "available",
+      "date": "2026-12-31",
+      "values": [
+        {
+          "symbol": "US 2Y",
+          "value": 4.98,
+          "unit": "% yield",
+          "change": 15.0,
+          "changeUnit": "bp",
+          "date": "2026-12-31",
+          "previousDate": "2026-12-30"
+        },
+        {
+          "symbol": "US 10Y",
+          "value": 5.21,
+          "unit": "% yield",
+          "change": 15.0,
+          "changeUnit": "bp",
+          "date": "2026-12-31",
+          "previousDate": "2026-12-30"
+        },
+        {
+          "symbol": "US 30Y",
+          "value": 5.59,
+          "unit": "% yield",
+          "change": 12.0,
+          "changeUnit": "bp",
+          "date": "2026-12-31",
+          "previousDate": "2026-12-30"
+        }
+      ],
+      "note": "Daily Treasury par yield curve. These are annualized yields, not bond prices. Basis-point changes calculated between published observations."
+    },
+    "fed": {
+      "name": "Federal Reserve Board",
+      "url": "https://www.federalreserve.gov/feeds/feeds.htm",
+      "status": "available",
+      "region": "United States",
+      "date": "2026-12-30",
+      "news": [
+        {
+          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+          "publishedAt": "2026-12-30T19:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "publishedAt": "2026-12-09T19:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+          "publishedAt": "2026-12-09T19:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+          "publishedAt": "2026-11-24T19:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+          "publishedAt": "2026-11-18T19:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+          "publishedAt": "2026-11-12T17:45:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+          "publishedAt": "2026-10-28T18:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
+          "publishedAt": "2026-10-13T18:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+          "publishedAt": "2026-10-07T18:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+          "publishedAt": "2026-09-16T18:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the September 15-16 FOMC meeting",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
+          "publishedAt": "2026-09-16T18:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Minutes of the Board's discount rate meetings on July 20 and July 29, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260825a.htm",
+          "publishedAt": "2026-08-25T18:00:00+00:00",
+          "source": "Federal Reserve Board",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        }
+      ],
+      "note": "Recent official headlines and links. Market context is rule-based educational commentary, not an article summary or forecast."
+    },
+    "ru_news": {
+      "name": "Bank of Russia",
+      "url": "https://www.cbr.ru/development/RSS/",
+      "status": "available",
+      "region": "Russia",
+      "date": "2026-12-29",
+      "news": [
+        {
+          "title": "Информация о порядке расчета и публикации процентной ставки RUONIA, индекса RUONIA и срочной версии RUONIA в период новогодних праздников (29.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639341440208415844RUONIA.htm",
+          "publishedAt": "2026-12-29T09:30:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "Банк России принял решение не проводить расчет и публикацию ставки однодневного межбанковского кредитования в российских рублях RUONIA за…"
+        },
+        {
+          "title": "Завершено финансовое оздоровление АО «БМ-Банк» (28.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639340666065356339BANK_SECTOR.htm",
+          "publishedAt": "2026-12-28T13:00:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "Банк России принял решение о прекращении действия Плана участия государственной корпорации «Агентство по страхованию вкладов» в предупреждении банкротства…"
+        },
+        {
+          "title": "Банк России продлевает приостановку публикации сведений о некоторых участниках рынка платежных услуг (23.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639336386686038830NPS.htm",
+          "publishedAt": "2026-12-23T13:06:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "Совет директоров Банка России принял решение продлить приостановку публикации на своем сайте сведений об иностранных поставщиках платежных услуг,…"
+        },
+        {
+          "title": "Банк России признал бюро кредитных историй Акционерное общество «Технологичное бюро кредитных историй» квалифицированным бюро кредитных историй (23.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639336351843267954CRHIST.htm",
+          "publishedAt": "2026-12-23T12:11:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "Банк России принял решение о признании бюро кредитных историй Акционерное общество «Технологичное бюро кредитных историй» (АО «Т-БКИ») (номер…"
+        },
+        {
+          "title": "Результаты мониторинга максимальных процентных ставок кредитных организаций (22.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639335570635573855BANK_SECTOR.htm",
+          "publishedAt": "2026-12-22T14:26:38+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "Результаты мониторинга в декабре 2026 года максимальных процентных ставок по вкладам 1 в российских рублях десяти кредитных организаций…"
+        },
+        {
+          "title": "Установлены факты неправомерного использования инсайдерской информации физическим лицом при совершении сделок с рядом акций на торгах ПАО Московская Биржа (22.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639335557124339050PNP.htm",
+          "publishedAt": "2026-12-22T14:10:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "Банк России по результатам проведенной проверки установил факты неправомерного использования инсайдерской информации Беручевым Георгием Васильевичем при совершении сделок…"
+        },
+        {
+          "title": "Владимир Чистюхин покидает Банк России (22.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639335373075528492HP.htm",
+          "publishedAt": "2026-12-22T10:00:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "Первый заместитель Председателя Банка России Владимир Чистюхин принял решение продолжить карьеру вне Банка России. Он покидает свой пост…"
+        },
+        {
+          "title": "Банк России сблизит график периодов усреднения с решениями по ключевой ставке (21.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639334630672560916DKP.htm",
+          "publishedAt": "2026-12-21T12:42:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": "Банк России принял решение сблизить даты начала периодов усреднения обязательных резервов с датами начала действия новой ключевой ставки.…"
+        },
+        {
+          "title": "Банк России принял решение сохранить ключевую ставку на уровне 14,00% годовых (18.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=18122026_133000key.htm",
+          "publishedAt": "2026-12-18T10:30:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": "Совет директоров Банка России 18 декабря 2026 года принял решение сохранить ключевую ставку на уровне 14,00% годовых. Экономика…"
+        },
+        {
+          "title": "Информация о кассовом обслуживании клиентов Банка России 31 декабря 2026 года, 4 и 8 января 2027 года (16.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639329493289492061COINS.htm",
+          "publishedAt": "2026-12-16T06:30:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "Кассовое обслуживание клиентов Банка России будет осуществляться 31 декабря 2026 года, 4 и 8 января 2027 года в…"
+        },
+        {
+          "title": "Состоялось заседание Национального финансового совета (14.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639328504809129255TODAY.htm",
+          "publishedAt": "2026-12-14T10:10:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "Национальный финансовый совет (НФС) рассмотрел Основные направления единой государственной денежно-кредитной политики на 2027 год и период 2028 и…"
+        },
+        {
+          "title": "Продление антикризисных мер для страхового рынка, срок действия которых истекает 31 декабря 2026 года (11.12.2026)",
+          "url": "https://www.cbr.ru/press/PR/?file=639326037601670899SUP_MEAS.htm",
+          "publishedAt": "2026-12-11T13:39:00+00:00",
+          "source": "Bank of Russia",
+          "region": "Russia",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "Банк России с учетом практики реализации ранее принятых мер по поддержке страхового рынка в целях минимизации последствий ограничений,…"
+        }
+      ],
+      "note": "Recent official headlines and links. Market context is rule-based educational commentary, not an article summary or forecast."
+    },
+    "eu_news": {
+      "name": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/home/html/rss.en.html",
+      "status": "available",
+      "region": "Europe",
+      "date": "2026-12-24",
+      "news": [
+        {
+          "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+          "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+          "publishedAt": "2026-12-24T07:00:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+          "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+          "publishedAt": "2026-12-21T11:00:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+          "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+          "publishedAt": "2026-12-21T11:00:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Philip R. Lane: The December 2026 monetary policy decision",
+          "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+          "publishedAt": "2026-12-21T00:00:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+          "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+          "publishedAt": "2026-12-18T14:00:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "ECB wage tracker at 2.7% in 2027",
+          "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+          "publishedAt": "2026-12-18T09:00:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
+          "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+          "publishedAt": "2026-12-17T14:00:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Monetary policy decisions",
+          "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+          "publishedAt": "2026-12-17T13:15:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "ECB selects design for new euro banknotes",
+          "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+          "publishedAt": "2026-12-14T16:40:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
+          "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+          "publishedAt": "2026-12-14T15:00:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Frank Elderson: Interview with Milano Finanza",
+          "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+          "publishedAt": "2026-12-10T07:00:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
+          "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+          "publishedAt": "2026-12-09T17:30:00+00:00",
+          "source": "European Central Bank",
+          "region": "Europe",
+          "topic": "Digital assets",
+          "context": "Check the applicable jurisdictions, scope and effective date of the announcement.",
+          "priority": 2,
+          "sourceExcerpt": ""
+        }
+      ],
+      "note": "Recent official headlines and links. Market context is rule-based educational commentary, not an article summary or forecast."
+    },
+    "asia_news": {
+      "name": "Bank of Japan",
+      "url": "https://www.boj.or.jp/en/tips.htm",
+      "status": "available",
+      "region": "Asia — Japan",
+      "date": "2026-12-30",
+      "news": [
+        {
+          "title": "Payment and Settlement Statistics (Nov.)",
+          "url": "https://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2611.pdf",
+          "publishedAt": "2026-12-30T02:00:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Average Contract Interest Rates on Loans and Discounts (Nov.)",
+          "url": "https://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2611.pdf",
+          "publishedAt": "2026-12-28T23:50:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
+          "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+          "publishedAt": "2026-12-27T23:50:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (January-March 2027)",
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
+          "publishedAt": "2026-12-25T08:00:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Fixed income",
+          "context": "Changes in bond yields can affect financing costs and interest-rate-sensitive assets.",
+          "priority": 2,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Liquidity Indicators in the JGB Markets (November)",
+          "url": "https://www.boj.or.jp/en/paym/bond/ryudo.pdf",
+          "publishedAt": "2026-12-25T07:00:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Minutes of the Twenty-fifth Round of the \"Bond Market Group\" Meetings (December 7-8, 2026)",
+          "url": "https://www.boj.or.jp/en/paym/bond/mbond_list/mbond261224.pdf",
+          "publishedAt": "2026-12-24T07:00:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Fixed income",
+          "context": "Changes in bond yields can affect financing costs and interest-rate-sensitive assets.",
+          "priority": 2,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Services Producer Price Index (Nov.)",
+          "url": "https://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
+          "publishedAt": "2026-12-23T23:50:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Inflation",
+          "context": "Inflation data can change expectations for policy rates and purchasing power.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026",
+          "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
+          "publishedAt": "2026-12-22T23:50:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Monetary policy",
+          "context": "Rate decisions can affect borrowing costs, bond yields and currency valuations.",
+          "priority": 3,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Results of BIS International Locational Banking Statistics and International Consolidated Banking Statistics in Japan",
+          "url": "https://www.boj.or.jp/en/statistics/bis/ibs/index.htm",
+          "publishedAt": "2026-12-22T23:50:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Japanese Government Bonds Held by the Bank of Japan",
+          "url": "https://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx",
+          "publishedAt": "2026-12-22T08:00:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Fixed income",
+          "context": "Changes in bond yields can affect financing costs and interest-rate-sensitive assets.",
+          "priority": 2,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Indicators for Core CPI",
+          "url": "https://www.boj.or.jp/en/research/research_data/cpi/index.htm",
+          "publishedAt": "2026-12-22T05:00:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        },
+        {
+          "title": "Bank of Japan Accounts (December 20)",
+          "url": "https://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261220.htm",
+          "publishedAt": "2026-12-22T01:00:00+00:00",
+          "source": "Bank of Japan",
+          "region": "Asia — Japan",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": ""
+        }
+      ],
+      "note": "Recent official headlines and links. Market context is rule-based educational commentary, not an article summary or forecast."
+    },
+    "us_regulation": {
+      "name": "U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/newsroom/press-releases",
+      "status": "available",
+      "region": "United States",
+      "date": "2026-12-21",
+      "news": [
+        {
+          "title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
+          "publishedAt": "2026-12-21T16:52:41+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Market regulation",
+          "context": "Regulatory actions can alter investor protections and listing or compliance requirements.",
+          "priority": 2,
+          "sourceExcerpt": "The Securities and Exchange Commission today charged Holmdel, New Jersey-based Broad Street Capital Markets LLC, its founder and…"
+        },
+        {
+          "title": "SEC Rescinds Regulation NMS Rules 611 and 610(e)",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e",
+          "publishedAt": "2026-12-18T21:12:39+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Market regulation",
+          "context": "Regulatory actions can alter investor protections and listing or compliance requirements.",
+          "priority": 2,
+          "sourceExcerpt": "The Securities and Exchange Commission today adopted amendments to rescind Rules 611 and 610(e) of Regulation NMS.Rule 611…"
+        },
+        {
+          "title": "SEC Publishes Updated Market Statistics, Highlighting Increases in Proceeds Raised From IPO and Follow-On Offerings",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-135-sec-publishes-updated-market-statistics-highlighting-increases-proceeds-raised-ipo-follow-offerings",
+          "publishedAt": "2026-12-18T13:50:00+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "The Securities and Exchange Commission’s Division of Economic and Risk Analysis (DERA) published updated statistics and data visualizations…"
+        },
+        {
+          "title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
+          "publishedAt": "2026-12-16T14:30:24+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Market regulation",
+          "context": "Regulatory actions can alter investor protections and listing or compliance requirements.",
+          "priority": 2,
+          "sourceExcerpt": "The Securities and Exchange Commission today announced settled charges against RTW Investments LP, a registered investment adviser, for…"
+        },
+        {
+          "title": "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
+          "publishedAt": "2026-12-15T18:00:14+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "As part of ongoing harmonization efforts, today senior officials from the Securities and Exchange Commission (SEC) and the…"
+        },
+        {
+          "title": "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee",
+          "publishedAt": "2026-12-14T16:45:00+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "The Securities and Exchange Commission today approved the 2027 budget for the Public Company Accounting Oversight Board (PCAOB)…"
+        },
+        {
+          "title": "SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
+          "publishedAt": "2026-12-11T19:00:00+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "The Securities and Exchange Commission today proposed amendments to Exchange Act Rule 10c-1a to simplify and reduce the…"
+        },
+        {
+          "title": "SEC Seeks Candidates for Membership on the Investor Advisory Committee",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee",
+          "publishedAt": "2026-12-11T17:39:07+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "The Securities and Exchange Commission is seeking candidates for appointment as members of the SEC’s Investor Advisory Committee,…"
+        },
+        {
+          "title": "SEC Appoints Steven D. Laughton to Second Term on PCAOB",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob",
+          "publishedAt": "2026-12-11T16:18:00+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "The Securities and Exchange Commission today announced the appointment of Steven D. Laughton to a second term as…"
+        },
+        {
+          "title": "SEC Publishes Staff Report on Capital-Raising Dynamics",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics",
+          "publishedAt": "2026-12-11T15:20:46+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "The Securities and Exchange Commission’s Office of the Advocate for Small Business Capital Formation today published and delivered…"
+        },
+        {
+          "title": "SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
+          "publishedAt": "2026-12-10T14:57:00+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Official update",
+          "context": "Read the original announcement to determine whether it is market-relevant.",
+          "priority": 1,
+          "sourceExcerpt": "The Securities and Exchange Commission today proposed amendments to modernize the recordkeeping rule under the Investment Advisers Act…"
+        },
+        {
+          "title": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
+          "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+          "publishedAt": "2026-12-08T14:06:33+00:00",
+          "source": "U.S. Securities and Exchange Commission",
+          "region": "United States",
+          "topic": "Digital assets",
+          "context": "Check the applicable jurisdictions, scope and effective date of the announcement.",
+          "priority": 2,
+          "sourceExcerpt": "The Securities and Exchange Commission today proposed amendments to existing rules, as well as a new rule, to…"
+        }
+      ],
+      "note": "Recent official headlines and links. Market context is rule-based educational commentary, not an article summary or forecast."
+    }
+  },
+  "disclaimer": "Official reference observations for education only. Not live quotes or investment advice. Equity and crypto market prices are not included yet."
+}
+
