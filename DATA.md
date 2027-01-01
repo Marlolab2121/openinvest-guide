@@ -1,4 +1,4 @@
-# Data contract (v0.1)
+# Data contract (v0.2)
 
 Snapshot object:
 - `mode`: "demo" for synthetic fixtures, "imported" for user-supplied data.
@@ -11,3 +11,5 @@ A source label is mandatory but not an endorsement. Obtain appropriate data lice
 Paper orders execute against the displayed snapshot and do not simulate order books. Importing any snapshot resets the demo account. Missing position quotes result in unavailable equity rather than a misleading zero valuation.
 
 A future scheduled pipeline should ingest approved sources, validate data, flag stale/missing prices, generate the digest and publish it only on successful validation. It should not fabricate prices, headlines or investment recommendations.
+
+The official-source briefing uses a separate schema in data/briefing.json. Reference FX rates and yields are never passed to the simulator as execution prices. Each source carries status, original URL and observation date; absent values remain absent. News titles refer to the official publication. See SOURCES.md.

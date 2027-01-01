@@ -47,3 +47,50 @@ $("import").onclick=()=>$("file").click();
 $("file").onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>2e6)throw Error("Snapshot must be smaller than 2 MB");const next=validateSnapshot(JSON.parse(await file.text()));if(!confirm("Replace snapshot and reset the virtual portfolio?"))return;snapshot=next;portfolio=newPortfolio();category="all";save();render();}catch(err){alert("Import failed: "+err.message);}finally{e.target.value="";}};
 $("download").onclick=()=>{const d=digest(snapshot);const text=["# OpenInvest Guide — market digest","", "Mode: "+d.mode+" | Snapshot: "+d.asOf,"", "## Top movers",...d.movers.map(a=>"- "+a.symbol+": "+pct(a.change)+" ("+a.source+")"),"", "## Headlines",...d.news.map(n=>"- "+n.title+" — "+n.summary+" · "+n.source+(n.url?" "+n.url:"")),"","Educational only. Not investment advice."].join("\n");const url=URL.createObjectURL(new Blob([text],{type:"text/markdown"}));const a=element("a");a.href=url;a.download="openinvest-digest.md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 render();
+
+// Separate official observations from synthetic, executable demo prices.
+import {strategies,applyStrategy,managerReferences} from "./strategies.js";
+const communityHost = new Set(["www.ecb.europa.eu","ecb.europa.eu","www.cbr.ru","cbr.ru","www.federalreserve.gov","federalreserve.gov","home.treasury.gov","www.boj.or.jp","boj.or.jp","www.sec.gov","sec.gov","www.ishares.com","ishares.com"]);
+function sourceLink(url,label="Read original source"){
+  try{const parsed=new URL(url);if(parsed.protocol!=="https:"||!communityHost.has(parsed.hostname))return element("span","Source link unavailable","small");}
+  catch{return element("span","Source link unavailable","small");}
+  const link=element("a",label);link.href=url;link.target="_blank";link.rel="noopener noreferrer";return link;
+}
+let region="All";
+let official=null;
+const numberText=n=>Number.isFinite(n)?Number(n).toLocaleString("en-US",{maximumFractionDigits:6}):"—";
+function renderOfficial(){
+  const sources=official?.sources&&typeof official.sources==="object"?Object.values(official.sources):[];
+  const stamp=official?.generatedAt&&Number.isFinite(Date.parse(official.generatedAt))?new Date(official.generatedAt):null;
+  const age=stamp?(Date.now()-stamp.getTime())/(86400*1000):null;
+  $("briefing-status").textContent=stamp?"Generated "+stamp.toLocaleString()+(age>2?" · Update may be stale.":"")+" · Reference data, not live trade quotes.": "The first daily update has not published official observations yet. Synthetic demo quotes are shown separately below.";
+  replace("source-status",...sources.map(s=>{
+    const item=element("div",undefined,"source-item");item.append(element("strong",String(s.name)),element("span",String(s.status)+(s.date?" · "+s.date:""),s.status==="available"?"pos":"warn"),element("small",s.note??"","small"),sourceLink(s.url,"Official source"));return item;
+  }));
+  const rows=sources.flatMap(s=>(Array.isArray(s.values)?s.values:[]).map(a=>{
+    const row=element("tr");cell(row,String(a.symbol));cell(row,numberText(a.value)+" "+String(a.unit));cell(row,a.change==null?"—":(a.change>=0?"+":"")+numberText(a.change)+" "+String(a.changeUnit));const c=cell(row,String(s.name));c.append(element("small",String(a.date)),sourceLink(s.url,"Source"));return row;
+  }));
+  if(!rows.length){const tr=element("tr");const c=cell(tr,"No official observations available yet.","empty");c.colSpan=4;rows.push(tr);}
+  replace("official-rates",...rows);
+  const items=sources.flatMap(s=>Array.isArray(s.news)?s.news:[]);
+  const regions=["All","Russia","United States","Europe","Asia — Japan"];
+  replace("region-filter",...regions.map(g=>{const b=element("button",g,region===g?"active":"");b.type="button";b.setAttribute("aria-pressed",String(region===g));b.onclick=()=>{region=g;renderOfficial();};return b;}));
+  const visible=items.filter(n=>region==="All"||n.region===region).sort((a,b)=>(b.priority??0)-(a.priority??0)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,24);
+  replace("official-news",...visible.map(n=>{const c=element("article",undefined,"headline-card");c.append(element("small",n.region+" · "+n.topic),element("strong",n.title),element("small",n.source+" · "+new Date(n.publishedAt).toLocaleDateString()),element("p",n.context??""),sourceLink(n.url));if(n.sourceExcerpt){const snippet=element("p","Source excerpt: "+n.sourceExcerpt,"small");c.insertBefore(snippet,c.lastChild);}return c;}),...(visible.length?[]:[element("p","No source headlines in this selection yet.","empty")]));
+}
+fetch("./data/briefing.json").then(r=>{if(!r.ok)throw Error("Unavailable");return r.json();}).then(data=>{official=data;renderOfficial();}).catch(()=>renderOfficial());
+
+let selectedStrategy=strategies[0];
+function renderStrategy(){
+  replace("strategy-list",...strategies.map(s=>{const b=element("button",undefined,"strategy-card"+(selectedStrategy.id===s.id?" active":""));b.type="button";b.setAttribute("aria-pressed",String(s.id===selectedStrategy.id));b.append(element("strong",s.name),element("small",s.risk));b.onclick=()=>{selectedStrategy=s;renderStrategy();};return b;}));
+  const s=selectedStrategy;
+  const nodes=[element("strong",s.name),element("p",s.detail,"small")];if(s.source)nodes.push(sourceLink(s.source,"Read model source"));
+  for(const [symbol,weight] of [...Object.entries(s.weights),["Cash",s.cash]]){
+    const row=element("div",undefined,"allocation"), track=element("div",undefined,"allocation-track"), fill=element("div",undefined,"allocation-fill");fill.style.width=weight+"%";track.append(fill);row.append(element("span",symbol),track,element("strong",weight+"%"));nodes.push(row);
+  }
+  const b=element("button","Start fresh virtual portfolio","primary");b.type="button";
+  b.onclick=()=>{if(snapshot.mode!=="demo"){alert("Model strategies only work with the synthetic demo snapshot. Reload demo data first.");return;}if(!confirm("Replace your virtual portfolio and order history with the selected model? No real funds are used."))return;try{portfolio=applyStrategy(s,snapshot);save();renderPortfolio();$("trade-message").className="pos";$("trade-message").textContent="Virtual strategy applied: "+s.name;document.getElementById("trade-form").scrollIntoView({behavior:"smooth"});}catch(err){alert(err.message);}};
+  nodes.push(b);replace("strategy-detail",...nodes);
+}
+replace("manager-references",...managerReferences.map(ref=>{const c=element("article",undefined,"reference-card");c.append(element("strong",ref.name),element("small",ref.period),element("p",ref.description),sourceLink(ref.url,"Official disclosure"));return c;}));
+renderStrategy();

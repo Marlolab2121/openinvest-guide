@@ -1,6 +1,6 @@
 {
   "name": "openinvest-guide",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open-source financial market dashboard and paper-trading learning simulator",
   "private": true,
   "type": "module",

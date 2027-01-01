@@ -1,6 +1,7 @@
 // Market data is supplied by the caller. No real-money transactions are supported.
 export const INITIAL_CASH = 100000;
 const cents = v => Math.round(v * 100) / 100;
+const units = v => Math.round(v * 1e6) / 1e6;
 export function newPortfolio() { return {cash:INITIAL_CASH, positions:{}, history:[]}; }
 export function validateSnapshot(s) {
   if (!s || typeof s !== "object" || !["demo","imported"].includes(s.mode) || !Array.isArray(s.assets) || !s.assets.length || !Array.isArray(s.news) || !Number.isFinite(Date.parse(s.asOf))) throw Error("Invalid snapshot");
@@ -17,7 +18,7 @@ export function validateSnapshot(s) {
 }
 export function trade(portfolio, asset, side, quantity, now=new Date().toISOString()) {
   if (!asset || !Number.isFinite(asset.price) || asset.price<=0 ||
-      !["buy","sell"].includes(side) || !Number.isSafeInteger(quantity) || quantity<=0 || quantity>1000000) throw Error("Invalid trade");
+      !["buy","sell"].includes(side) || !Number.isFinite(quantity) || quantity<=0 || quantity>1000000 || Math.abs(quantity-units(quantity))>1e-10) throw Error("Invalid trade");
   const p = structuredClone(portfolio);
   const old = p.positions[asset.symbol] || {quantity:0, cost:0};
   const subtotal = cents(asset.price*quantity);
@@ -25,12 +26,12 @@ export function trade(portfolio, asset, side, quantity, now=new Date().toISOStri
   if (side==="buy") {
     if (subtotal>p.cash) throw Error("Insufficient virtual cash");
     p.cash=cents(p.cash-subtotal);
-    p.positions[asset.symbol]={quantity:old.quantity+quantity,cost:cents(old.cost+subtotal)};
+    p.positions[asset.symbol]={quantity:units(old.quantity+quantity),cost:cents(old.cost+subtotal)};
   } else {
     if(quantity>old.quantity) throw Error("Insufficient holdings");
     p.cash=cents(p.cash+subtotal);
     if(quantity===old.quantity) delete p.positions[asset.symbol];
-    else p.positions[asset.symbol]={quantity:old.quantity-quantity,cost:cents(old.cost*(old.quantity-quantity)/old.quantity)};
+    else p.positions[asset.symbol]={quantity:units(old.quantity-quantity),cost:cents(old.cost*(old.quantity-quantity)/old.quantity)};
   }
   p.history.unshift({symbol:asset.symbol,side,quantity,subtotal,price:asset.price,at:now});
   return p;
