@@ -1,7 +1,7 @@
 import { getSessionUser, secureOrigin, sessionJson } from '@/lib/invest/session';
 import { getDb } from '@/db';
 import { accounts, posts, reports, credentials, sessions } from '@/db/schema';
-import { and,eq,sql } from 'drizzle-orm';
+import { and,eq,inArray,or,sql } from 'drizzle-orm';
 import { newPortfolio, trade } from '@/lib/invest/core';
 import { strategies, applyStrategy } from '@/lib/invest/strategies';
 import demo from '@/data/demo.json';
@@ -24,14 +24,14 @@ export async function POST(req:Request){
   let row=await account(user.userId);
   if(!row)return json({error:'Сначала активируйте демо-счёт'},403);
   if(body.action==='delete'){
-   await db.batch([db.delete(reports).where(eq(reports.userId,user.userId)),db.delete(posts).where(eq(posts.userId,user.userId)),db.delete(sessions).where(eq(sessions.accountId,user.userId)),db.delete(credentials).where(eq(credentials.accountId,user.userId)),db.delete(accounts).where(eq(accounts.id,user.userId))]);
+   await db.batch([db.delete(reports).where(or(eq(reports.userId,user.userId),inArray(reports.postId,db.select({id:posts.id}).from(posts).where(eq(posts.userId,user.userId))))),db.delete(posts).where(eq(posts.userId,user.userId)),db.delete(sessions).where(eq(sessions.accountId,user.userId)),db.delete(credentials).where(eq(credentials.accountId,user.userId)),db.delete(accounts).where(eq(accounts.id,user.userId))]);
    return sessionJson({account:null});
   }
   if(body.version!==row.version)return json({error:'Данные изменились. Обновите счёт и повторите.'},409);
   let portfolio=JSON.parse(row.portfolio);
   if(body.action==='trade'){
    const asset=demo.assets.find(a=>a.symbol===body.symbol);if(!asset)return json({error:'Инструмент не найден'},400);
-   try{portfolio=trade(portfolio,asset,body.side,Number(body.quantity));}catch(e){let m=(e as Error).message;return json({error:m.includes('cash')?'Недостаточно виртуальных средств':m.includes('holdings')?'Недостаточно активов для продажи':'Проверьте количество (до 6 знаков после запятой)'},400);}
+   try{portfolio=trade(portfolio,asset,body.side,Number(body.quantity));}catch(e){let m=(e as Error).message;return json({error:m.includes('cash')?'Недостаточно виртуальных средств':m.includes('holdings')?'Недостаточно активов для продажи':'Проверьте количество (до 6 знаков после запятой, сумма от $0,01)'},400);}
   }else if(body.action==='strategy'){
    const strategy=strategies.find(s=>s.id===body.id);if(!strategy)return json({error:'Стратегия не найдена'},400);
    portfolio=applyStrategy(strategy,demo);

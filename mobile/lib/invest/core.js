@@ -16,12 +16,18 @@ export function validateSnapshot(s) {
   }
   return s;
 }
+// Settlement is cent-based: conservative rounding prevents synthetic profit from splitting trades.
+export function tradeSubtotal(price,quantity,side) {
+  const value=price*quantity*100;
+  if(!Number.isFinite(value)||value<0)return NaN;
+  return (side==='buy'?Math.ceil(value-1e-8):Math.floor(value+1e-8))/100;
+}
 export function trade(portfolio, asset, side, quantity, now=new Date().toISOString()) {
   if (!asset || !Number.isFinite(asset.price) || asset.price<=0 ||
       !["buy","sell"].includes(side) || !Number.isFinite(quantity) || quantity<=0 || quantity>1000000 || Math.abs(quantity-units(quantity))>1e-10) throw Error("Invalid trade");
   const p = structuredClone(portfolio);
   const old = p.positions[asset.symbol] || {quantity:0, cost:0};
-  const subtotal = cents(asset.price*quantity);
+  const subtotal = tradeSubtotal(asset.price,quantity,side);
   if (!Number.isFinite(subtotal)||subtotal<=0) throw Error("Invalid trade value");
   if (side==="buy") {
     if (subtotal>p.cash) throw Error("Insufficient virtual cash");

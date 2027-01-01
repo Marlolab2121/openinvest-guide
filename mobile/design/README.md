@@ -1,5 +1,5 @@
-# OpenInvest Guide 0.7 · launcher icon
+# OpenInvest Guide 0.8 · launcher icon
 
-Restore the original realistic sculpted silver charging bull from the pre-chart release, on a deep black field. Do not add a candlestick chart, glow, arrows or text. The geometric head from 0.6 is retained as historical artwork in bull.svg, not used as the launcher.
+A realistic silver charging bull on deep black takes visual precedence over a single simple green-and-red ascending chart with a lime arrow tip. No tiny candles, grid, lettering or glow. Artwork is based on the previous charging bull. The geometric head from 0.6 remains historical artwork in bull.svg, not used as launcher.
 
-The regular PNG preserves the original composition; the maskable PNG is centered and scaled to keep the fully visible bull within Android's central 80% safe circle. Cache reference version 8. Manifest identity remains unchanged. The visual QA is a 32/48 px circle/rounded-square comparison on light/dark backgrounds, not a population survey. Physical Android upgrade and access from Russia remain unverified.
+Standard and maskable PNGs are made from the same artwork; the maskable PNG is centered and scaled to Android's central 80% safe circle. Cache reference version 9. Manifest identity unchanged. The visual QA is a 32/48 px circle/rounded-square comparison on light/dark backgrounds, not a population survey. Physical Android upgrade and access from Russia remain unverified.
