@@ -1,11 +1,11 @@
-# OpenInvest Guide — QA v0.5
+# OpenInvest Guide — QA v0.6
 
 January 1, 2027. TypeScript check, production build and isolated Miniflare D1 integration suite passed. Run `node scripts/qa-openinvest.mjs` after building the mobile Worker. The nine tested groups are article localization/manifest, public guest access, registration/consent/security cookies, virtual trading validation and concurrency, model portfolios/reset, community validation and privacy, origin/logout/login, account deletion, and bundled Russian news when upstream DNS is unavailable. No real account or financial transaction was used.
 
 ## Product decisions
 - News opens inside the app. Russian editorial paraphrases reflect official RSS headlines/excerpts; contextual explanation is distinct from verified news. External source is optional. Unknown foreign headlines are flagged pending, not mistranslated or fabricated.
 - Market rows open internal detail; watchlist and saved articles persist locally, with original data timestamp and demo/official distinction. Source availability is labelled.
-- Bull logo is original, silver on full black candlestick background; separate maskable Android icon; new cache version.
+- Bull icon is an original simplified silver head on matte black with no candlesticks. Compared before/after at 32 and 48 px, circle and rounded-square masks, on dark and light backgrounds. Safe zone and PWA identity verified, cache migration scoped to OpenInvest.
 
 ## External feedback reviewed
 - Google Play Investing.com: users complained about inaccurate data, unclear paywalls/links and settings that don't persist (https://play.google.com/store/apps/details?id=com.fusionmedia.investing). Keep guest access and explicitly separate reference data from simulated quotes.
@@ -17,3 +17,9 @@ January 1, 2027. TypeScript check, production build and isolated Miniflare D1 in
 - No guaranteed universal VPN-free access; publisher domain and networks may restrict it.
 - RSS does not always contain full articles; editorial summaries are not verbatim republished articles. New translations require editorial updating.
 - No real-time equity/crypto market data, email ownership confirmation, password recovery, or SMS yet. No financial recommendation.
+
+## Release 0.6 verification
+- Production build and all nine isolated D1 integration groups passed.
+- Launcher regression checks passed: dimensions and opaque PNGs, cache version, manifest identity and old-cache cleanup.
+- Browser preview: news opened in Russian, saved-news filter and watchlist functioned, theme switched; all five tabs opened. Published 0.6 home, portfolio form and guest community loaded successfully.
+- Physical Android WebAPK refresh timing and access from Russia remain unverified. Visual size comparison is not a representative user survey.

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+ <defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="0.9" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#f8fafc"/><stop offset=".35" stop-color="#d5dbe2"/><stop offset="1" stop-color="#838d9a"/>
+  </linearGradient>
+  <linearGradient id="horn" x2="0.7" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#f5f7fa"/><stop offset="1" stop-color="#a7b0be"/>
+  </linearGradient>
+  <linearGradient id="nose" x2="0" y2="1"><stop stop-color="#c5cdd7"/><stop offset="1" stop-color="#727c8a"/></linearGradient>
+ </defs>
+ <rect width="512" height="512" fill="#08090b"/>
+ <g>
+  <!-- Swept horns and ears, generous negative space around their profile. -->
+  <path fill="url(#horn)" d="M207 184C160 186 129 163 120 119C95 148 99 191 131 218C153 237 180 239 202 225L217 199ZM305 184C352 186 383 163 392 119C417 148 413 191 381 218C359 237 332 239 310 225L295 199Z"/>
+  <path fill="#9ea8b5" d="M188 231C156 210 119 219 104 243C134 277 167 278 191 258L207 249ZM324 231C356 210 393 219 408 243C378 277 345 278 321 258L305 249Z"/>
+  <path fill="url(#metal)" d="M256 178C226 178 201 189 185 210L172 253L191 291L202 330L233 367Q256 380 279 367L310 330L321 291L340 253L327 210C311 189 286 178 256 178Z"/>
+  <!-- Broad relief planes, not fine lines that vanish at launcher size. -->
+  <path fill="#737e8c" d="M185 229L211 247L226 284L211 322L190 290L172 253Z"/>
+  <path fill="#8f99a6" d="M327 229L301 247L286 284L301 322L322 290L340 253Z"/>
+  <path fill="#e1e6ec" d="M256 203L278 240L271 286L256 315L241 286L234 240Z"/>
+  <!-- Downward slant conveys the powerful, focused bull expression. -->
+  <path fill="#101216" d="M187 237Q207 229 229 255L211 266Q198 266 187 237ZM325 237Q305 229 283 255L301 266Q314 266 325 237Z"/>
+  <path fill="url(#nose)" d="M215 315Q256 299 297 315L301 338Q286 369 256 370Q226 369 211 338Z"/>
+  <path fill="#14171c" d="M222 332Q233 325 246 335Q236 345 225 343ZM290 332Q279 325 266 335Q276 345 287 343Z"/>
+ </g>
+</svg>

@@ -1,4 +1,4 @@
-# OpenInvest Guide — mobile beta 0.4
+# OpenInvest Guide — mobile beta 0.6
 
 **Public beta:** https://openinvest-guide.plumpdandelion1024.chatgpt.site
 
@@ -12,10 +12,12 @@ Install through Chrome → menu → Install app / Add to Home Screen. The mobile
 - The PWA caches static assets only and displays an offline page when navigation fails.
 - This is beta; authenticated portfolio and discussion workflows require real-device/account testing, comprehensive moderation, fuller privacy documents, broader translated financial briefs, licensed/permissioned market quote sources, and Android distribution testing.
 
-For self-hosting, use a compatible full-stack Cloudflare/Vinext setup, bind a D1 database as DB and apply the included migrations. The independent email/password flow does not use platform identity headers. This mirror is not a standalone production installer. The v0.4 beta includes thematic AI-generated news illustrations (not documentary photographs), richer dashboard modules, instrument symbols and a floating bottom navigation. Before wider launch: verified email delivery, account recovery, independent hosting and regional access tests. The test Worker verified registration, virtual trade, logout, login, persistence and deletion against an isolated D1 database.
+For self-hosting, use a compatible full-stack Cloudflare/Vinext setup, bind a D1 database as DB and apply the included migrations. The independent email/password flow does not use platform identity headers. This mirror is not a standalone production installer. The mobile beta includes thematic AI-generated news illustrations (not documentary photographs), richer dashboard modules, instrument symbols and a floating bottom navigation. Before wider launch: verified email delivery, account recovery, independent hosting and regional access tests. The test Worker verified registration, virtual trade, logout, login, persistence and deletion against an isolated D1 database.
 
 ## Google Play roadmap
 
 Validate the PWA with real users; prepare a signed Android App Bundle (TWA or native shell, with domain verification); implement independently accessible account deletion, privacy policy and robust moderation; complete financial features and Data Safety declarations; conduct closed testing under applicable Play Console rules; submit for review. No store approval is assumed.
 
 See the root project for source feed collection, tests, and source documentation.
+
+Version 0.6 replaces the detailed launcher artwork with a simplified silver bull on matte black. See [design notes](design/README.md) and run `node scripts/qa-launcher.mjs` to validate icon assets, cache migration and PWA identity.

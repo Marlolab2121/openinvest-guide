@@ -2,13 +2,13 @@
 
 Open-source market literacy dashboard and paper-trading simulator.
 
-**Status:** v0.3 mobile beta — [installable OpenInvest Guide](https://openinvest-guide.plumpdandelion1024.chatgpt.site). The deployed PWA is documented in [mobile/](mobile/README.md); the root static prototype remains available. The latest source briefing is published by a scheduled GitHub Actions workflow. Trading prices are synthetic; no live stock or cryptocurrency execution prices are claimed.
+**Status:** v0.6 mobile beta — [installable OpenInvest Guide](https://openinvest-guide.plumpdandelion1024.chatgpt.site). The deployed PWA is documented in [mobile/](mobile/README.md); the root static prototype remains available. The latest source briefing is published by a scheduled GitHub Actions workflow. Trading prices are synthetic; no live stock or cryptocurrency execution prices are claimed.
 
 ## Why this project exists
 
 Financial information is often fragmented across market feeds, news services and proprietary trading platforms. OpenInvest Guide aims to make market data, news context, and practical investing education accessible in a single transparent, multilingual learning tool.
 
-## Working features
+## Root static prototype features
 
 - Market monitor with stocks, bonds, cryptocurrencies, FX, indices and commodity proxies; search and asset-class filters.
 - Paper-trading account with USD 100,000 of virtual cash, fractional simulated orders (up to six decimal places), portfolio valuation and order history.
@@ -17,7 +17,7 @@ Financial information is often fragmented across market feeds, news services and
 - Local browser persistence, no account, tracking, paid API, dependencies or real-money connection.
 - Automated tests covering simulation accounting, allocation models, data parsing, source failures and validation.
 
-## Run locally
+## Run the root static prototype locally
 
 Requires Python 3 for the static web server; Node.js 20+ for tests and the CLI.
 

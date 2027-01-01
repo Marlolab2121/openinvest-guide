@@ -1,6 +1,6 @@
-const CACHE='openinvest-v6';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/offline.html','/icon-192.png?v=6','/icon-512.png?v=6','/icon-maskable-512.png?v=6'])));self.skipWaiting();});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
+const CACHE='openinvest-v7';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/offline.html','/icon-192.png?v=7','/icon-512.png?v=7','/icon-maskable-512.png?v=7'])));self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('openinvest-')&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);
  if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api')||/^(?:\/login|\/signin-with-chatgpt|\/signout-with-chatgpt|\/callback)(?:\/|$)/.test(u.pathname)||u.searchParams.get('tab')==='portfolio')return;
