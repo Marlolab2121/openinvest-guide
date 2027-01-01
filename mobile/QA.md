@@ -1,11 +1,11 @@
-# OpenInvest Guide — QA v0.6
+# OpenInvest Guide — QA v0.7
 
 January 1, 2027. TypeScript check, production build and isolated Miniflare D1 integration suite passed. Run `node scripts/qa-openinvest.mjs` after building the mobile Worker. The nine tested groups are article localization/manifest, public guest access, registration/consent/security cookies, virtual trading validation and concurrency, model portfolios/reset, community validation and privacy, origin/logout/login, account deletion, and bundled Russian news when upstream DNS is unavailable. No real account or financial transaction was used.
 
 ## Product decisions
 - News opens inside the app. Russian editorial paraphrases reflect official RSS headlines/excerpts; contextual explanation is distinct from verified news. External source is optional. Unknown foreign headlines are flagged pending, not mistranslated or fabricated.
 - Market rows open internal detail; watchlist and saved articles persist locally, with original data timestamp and demo/official distinction. Source availability is labelled.
-- Bull icon is an original simplified silver head on matte black with no candlesticks. Compared before/after at 32 and 48 px, circle and rounded-square masks, on dark and light backgrounds. Safe zone and PWA identity verified, cache migration scoped to OpenInvest.
+- Bull icon restores the original realistic, charging silver bull on black with no candlesticks. Compared before/after at 32 and 48 px, circle and rounded-square masks, on dark and light backgrounds. Safe zone and PWA identity verified, cache migration scoped to OpenInvest.
 
 ## External feedback reviewed
 - Google Play Investing.com: users complained about inaccurate data, unclear paywalls/links and settings that don't persist (https://play.google.com/store/apps/details?id=com.fusionmedia.investing). Keep guest access and explicitly separate reference data from simulated quotes.
@@ -23,3 +23,7 @@ January 1, 2027. TypeScript check, production build and isolated Miniflare D1 in
 - Launcher regression checks passed: dimensions and opaque PNGs, cache version, manifest identity and old-cache cleanup.
 - Browser preview: news opened in Russian, saved-news filter and watchlist functioned, theme switched; all five tabs opened. Published 0.6 home, portfolio form and guest community loaded successfully.
 - Physical Android WebAPK refresh timing and access from Russia remain unverified. Visual size comparison is not a representative user survey.
+
+## Release 0.7 verification
+- Restored the original pre-chart full-body artwork; enlarged the maskable rendering within the Android safe zone.
+- Verified opaque assets, 32/48 px visual masks, unchanged manifest ID, cache migration, successful production build and all nine isolated D1 integration groups.

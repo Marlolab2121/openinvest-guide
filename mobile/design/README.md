@@ -1,7 +1,5 @@
-# OpenInvest Guide 0.6 · launcher icon
+# OpenInvest Guide 0.7 · launcher icon
 
-The icon replaces the detailed bull and candlestick chart with one broad silver bull mark on matte black. The normal icon is cropped modestly closer; the opaque maskable icon preserves Android's central safe zone. No candles, text, glow or arrows. Keep the SVG as the artwork source.
+Restore the original realistic sculpted silver charging bull from the pre-chart release, on a deep black field. Do not add a candlestick chart, glow, arrows or text. The geometric head from 0.6 is retained as historical artwork in bull.svg, not used as the launcher.
 
-Files: public/icon-192.png, public/icon-512.png, public/icon-maskable-512.png, public/favicon.ico. Reference version 7 in the manifest, app layout, brand header and service worker. Keep the installed PWA identity (`id`, `start_url`, `scope`) unchanged.
-
-QA: compare old and new artwork at 32 and 48 px in circular and rounded-square masks, on light and dark backgrounds. This is a visual readability check, not a population survey. Real installed Android upgrade latency and network reachability from Russia still require physical-device checks.
+The regular PNG preserves the original composition; the maskable PNG is centered and scaled to keep the fully visible bull within Android's central 80% safe circle. Cache reference version 8. Manifest identity remains unchanged. The visual QA is a 32/48 px circle/rounded-square comparison on light/dark backgrounds, not a population survey. Physical Android upgrade and access from Russia remain unverified.

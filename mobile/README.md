@@ -1,4 +1,4 @@
-# OpenInvest Guide — mobile beta 0.6
+# OpenInvest Guide — mobile beta 0.7
 
 **Public beta:** https://openinvest-guide.plumpdandelion1024.chatgpt.site
 
@@ -20,4 +20,4 @@ Validate the PWA with real users; prepare a signed Android App Bundle (TWA or na
 
 See the root project for source feed collection, tests, and source documentation.
 
-Version 0.6 replaces the detailed launcher artwork with a simplified silver bull on matte black. See [design notes](design/README.md) and run `node scripts/qa-launcher.mjs` to validate icon assets, cache migration and PWA identity.
+Version 0.7 restores the original realistic silver charging bull on black without the candlestick chart. See [design notes](design/README.md) and run `node scripts/qa-launcher.mjs` to validate icon assets, cache migration and PWA identity.
