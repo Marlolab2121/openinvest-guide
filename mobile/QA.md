@@ -1,4 +1,4 @@
-# OpenInvest Guide — QA v0.8
+# OpenInvest Guide — QA v0.9
 
 January 1, 2027. TypeScript check, production build and isolated Miniflare D1 integration suite passed. Run `node scripts/qa-openinvest.mjs` after building the mobile Worker. The nine tested groups are article localization/manifest, public guest access, registration/consent/security cookies, virtual trading validation and concurrency, model portfolios/reset, community validation and privacy, origin/logout/login, account deletion, and bundled Russian news when upstream DNS is unavailable. No real account or financial transaction was used.
 
@@ -30,3 +30,6 @@ January 1, 2027. TypeScript check, production build and isolated Miniflare D1 in
 
 ## Release 0.8 verification
 See [five user journeys, competitor feedback and regression checks](design/QA-08.md). Build, TypeScript, launcher QA, two new regression groups and nine isolated D1 integration groups passed. Browser preview confirmed Russian article modal, ready filter, saved-news count, saved bookmark and current section after reload, and Back navigation from markets to news.
+
+## Release 0.9 verification
+[Visual editorial QA](design/QA-09.md): distinct US/Japan/Russia/Europe featured news, country-specific images reviewed visually and 60 data-to-artwork mappings verified. Build, TypeScript, previous regression groups and nine isolated integration groups passed.

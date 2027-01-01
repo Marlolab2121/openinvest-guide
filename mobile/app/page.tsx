@@ -7,6 +7,7 @@ import editorialInitial from '@/data/news-ru.json';
 import {strategies} from '@/lib/invest/strategies';
 import {valuation,tradeSubtotal} from '@/lib/invest/core';
 import {readSaved,record,strings,validBriefing,preferBriefing,editionStatus,materialCount} from '@/lib/invest/briefing-state';
+import {displayedRegion,featuredNews,newsArtwork} from '@/lib/invest/news-presentation';
 
 const tabs=[{id:'home',label:'Главная',Icon:House},{id:'markets',label:'Рынки',Icon:ChartNoAxesCombined},{id:'news',label:'Новости',Icon:Newspaper},{id:'portfolio',label:'Портфель',Icon:Wallet},{id:'community',label:'Сообщество',Icon:MessageCircle}];
 const regions=[['Все','all'],['Россия','Russia'],['США','United States'],['Европа','Europe'],['Азия','Asia']];
@@ -15,7 +16,7 @@ const names:Record<string,string>={defensive:'Консервативный',bala
 const descriptions:Record<string,string>={defensive:'Облигации, небольшая доля акций и золотой буфер.',balanced:'Равновесие акций, облигаций и золота.',aggressive:'Акции роста и криптоактивы. Возможны резкие просадки.',value:'Долгосрочная учебная модель качественных компаний. Не портфель Баффета.',diversified:'Разные классы активов для изучения диверсификации.',berkshire13f:'Пять эмитентов на основе отчёта 13F Berkshire за III квартал 2026. Остаток — виртуальные деньги; не полный и не текущий портфель Баффета.',ishares6040:'Модель целевых долей акций и облигаций фонда iShares AOR. Не копирует состав и доходность фонда.'};
 const topicRu:Record<string,string>={'Official update':'Официальное сообщение','Market regulation':'Регулирование','Monetary policy':'Денежная политика','Economic data':'Экономика','Financial stability':'Финансовая стабильность','Digital assets':'Цифровые активы','Fixed income':'Облигации','Inflation':'Инфляция'};
 const sourceName:Record<string,string>={'European Central Bank':'ЕЦБ','Bank of Russia':'Банк России','U.S. Treasury':'Казначейство США','Federal Reserve Board':'ФРС США','Bank of Japan':'Банк Японии','U.S. Securities and Exchange Commission':'SEC США'};
-const regionName=(r:string)=>r.startsWith('Asia')?'Азия':regions.find(x=>x[1]===r)?.[0]??r;
+const regionName=displayedRegion;
 const usd=(n:number)=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
 const fmt=(n:number)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:4}).format(n);
 const months=['янв.','февр.','мар.','апр.','мая','июня','июля','авг.','сент.','окт.','нояб.','дек.'];
@@ -42,8 +43,7 @@ function AssetMark({symbol,category}:{symbol:string;category?:string}){
  const pair=symbol.split('/');const mark=currencyGlyphs[pair[0]]??(symbol.includes('GOLD')?'Au':symbol.includes('US ')?'%':symbol.includes('BOND')||category==='bond'?'%':symbol.includes('SP500')?'S&P':symbol.slice(0,2));
  return <span aria-hidden="true" className={'asset-mark asset-'+(category??(pair.length>1?'fx':'bond'))}><span>{mark}</span>{pair.length===2&&<i>{currencyGlyphs[pair[1]]??pair[1].slice(0,2)}</i>}</span>
 }
-function newsArt(n:any){const t=String(n.title??'').toLowerCase();if(/crypto|bitcoin|крипт|биткоин|tokenized|digital asset/.test(t))return 'crypto';if(/gold|золот|commodit|сырь|oil price/.test(t))return 'economy';const r=String(n.region??'');return r.startsWith('Russia')?'russia':r.startsWith('United States')?'usa':r.startsWith('Europe')?'europe':r.startsWith('Asia')?'asia':'economy'}
-function NewsArt({n}:{n:any}){return <div className="news-art"><img src={'/news/'+newsArt(n)+'.webp'} loading="lazy" decoding="async" alt="Тематическая иллюстрация к новости"/><span className="art-caption">Иллюстрация</span></div>}
+function NewsArt({n}:{n:any}){const art=newsArtwork(n);return <div className="news-art">{art.asset?<img src={'/news/'+art.asset} loading="lazy" decoding="async" alt={'Тематическая иллюстрация: '+art.description}/>:<div className="news-neutral" role="img" aria-label={art.description}><Newspaper size={38}/></div>}<span className="art-caption">Иллюстрация</span></div>}
 function Change({value,unit='%'}:{value:number|null,unit?:string}){return <span className={'change '+(value===null||value===0?'neutral':value>0?'up':'down')}>{value===null?'—':<>{value>0?<ArrowUpRight size={13}/>:value<0?<ArrowDownRight size={13}/>:null} {value>0?'+':''}{fmt(value)}{unit==='bp'?' б.п.':unit}</>}</span>}
 function Chips({items,value,set}:{items:string[][];value:string;set:(v:string)=>void}){return <div className="chips">{items.map(([label,id])=><button key={id} onClick={()=>set(id)} aria-pressed={value===id} className={value===id?'chip active':'chip'}>{label}</button>)}</div>}
 function Empty({children}:{children:React.ReactNode}){return <div className="empty">{children}</div>}
@@ -89,6 +89,7 @@ export default function App(){
  const sourceList=Object.values(briefing.sources??{}) as any[];
  const observations=sourceList.flatMap(s=>(s.values??[]).map((v:any)=>({...v,source:s.name,url:s.url})));
  const allNews=sourceList.flatMap(s=>s.news??[]).filter((n:any)=>typeof n.url==='string'&&n.url.startsWith('https://')).sort((a:any,b:any)=>new Date(b.publishedAt).valueOf()-new Date(a.publishedAt).valueOf());
+ const homeNews=featuredNews(allNews,4);
  const newsBase=newsMode==='saved'?[...allNews,...Object.values(savedArchive).filter(n=>!allNews.some((a:any)=>a.url===n.url))]:allNews;
  const news=newsBase.filter((n:any)=>{const a=localizedNews(n,localized);return getRegion(n.region,region)&&(newsMode!=='saved'||saved.includes(n.url))&&(newsMode!=='ready'||!!(localized[n.url]||n.editorial))&&(!query||[a.title,a.summary,a.context,n.title,n.source,sourceName[n.source],topicRu[n.topic]].some(x=>String(x??'').toLowerCase().includes(query.toLowerCase())))});
  const prices=demo.assets.filter(a=>(group==='all'||a.category===group)&&(!favoriteOnly||favorites.includes(a.symbol))&&(!query||[a.symbol,a.name].some(x=>x.toLowerCase().includes(query.toLowerCase()))));
@@ -131,7 +132,7 @@ export default function App(){
       <button className="module-card module-talk" onClick={()=>nav('community')}><span className="module-icon"><MessageCircle size={25}/></span><strong>Сообщество</strong><small>Идеи инвесторов</small></button>
       </div>
       {pref.official&&<Section title="Пульс рынков" action="Все рынки" onAction={()=>{setMarketMode('official');nav('markets')}}><div className="info-row"><ShieldCheck size={14}/> Официальные значения · не в реальном времени</div><div className="market-grid">{marketTiles.map((v:any)=><button key={v.symbol} className="mini-market" onClick={()=>setQuoteDetail(v)}><div className="market-tile-head"><AssetMark symbol={v.symbol}/><span>{v.symbol}<small>{sourceName[v.source]??v.source}</small></span></div><strong>{fmt(v.value)}{v.unit==='% yield'?'%':''}</strong><div className="market-tile-foot"><Change value={v.change} unit={v.changeUnit}/><small>{date(v.date)}</small></div></button>)}</div></Section>}
-      <Section title="В центре внимания" action="Все новости" onAction={()=>{setRegion('all');setNewsMode('all');nav('news')}}><div className="info-row"><Globe2 size={14}/> {materialCount(allNews.length)} · выпуск {sectionDate}</div><div className="news-feed home-news">{allNews.slice(0,4).map(newsCard)}</div>{!allNews.length&&<Empty>Новости пока недоступны.</Empty>}</Section>
+      <Section title="В центре внимания" action="Все новости" onAction={()=>{setRegion('all');setNewsMode('all');nav('news')}}><div className="info-row"><Globe2 size={14}/> {materialCount(allNews.length)} · выпуск {sectionDate}</div><div className="news-feed home-news">{homeNews.map(newsCard)}</div>{!allNews.length&&<Empty>Новости пока недоступны.</Empty>}</Section>
       {pref.strategies&&<Section title="Учебные стратегии" action="Смотреть все" onAction={()=>{setPortfolioView('strategies');nav('portfolio')}}><div className="strategy-grid">{strategies.slice(0,3).map(strategyCard)}</div></Section>}
       <button className="install-card" onClick={installApp}><span className="round-icon"><Download size={21}/></span><span><strong>Установить на телефон</strong><small>Открывать OpenInvest с главного экрана</small></span><ChevronRight size={18}/></button>
     </>}
@@ -163,7 +164,7 @@ export default function App(){
       {account?<div className="compose"><label>Тема<select value={topic} onChange={e=>setTopic(e.target.value)}>{['Общее','Россия','США','Европа','Азия','Крипто','Стратегии'].map(t=><option key={t}>{t}</option>)}</select></label><textarea maxLength={500} placeholder="Поделитесь идеей или вопросом…" value={postBody} onChange={e=>setPostBody(e.target.value)}/><div className="compose-footer"><small>{postBody.length}/500 · под псевдонимом</small><button className="primary" disabled={busy||postBody.trim().length<3} onClick={()=>communityAction('post',{body:postBody,topic})}>Отправить</button></div></div>:<div className="note"><ShieldCheck size={18}/><div><strong>Читать можно без аккаунта</strong><p>Для участия активируйте демо-счёт.</p><button className="text-button" onClick={()=>nav('portfolio')}>Открыть счёт <ChevronRight size={14}/></button></div></div>}
       <Chips items={ [['Все темы','all'],...['Общее','Россия','США','Европа','Азия','Крипто','Стратегии'].map(t=>[t,t])] } value={communityFilter} set={setCommunityFilter}/>{communityError&&<Empty>{communityError}</Empty>}{posts.filter(p=>communityFilter==='all'||p.topic===communityFilter).map(p=><article className="post" key={p.id}><div className="post-top"><span className="avatar">{p.nickname.slice(-2)}</span><div><strong>{p.nickname}</strong><small>{p.topic} · {date(p.createdAt)}</small></div>{account&&<button className="text-button" onClick={()=>communityAction('report',{id:p.id})}>Жалоба</button>}</div><p>{p.body}</p></article>)}{!posts.filter(p=>communityFilter==='all'||p.topic===communityFilter).length&&!communityError&&<Empty>Пока обсуждений нет. Станьте первым участником.</Empty>}
     </>}
-    <footer>OpenInvest Guide · бета 0.8<br/>Учебная информация, не индивидуальная инвестиционная рекомендация.</footer>
+    <footer>OpenInvest Guide · бета 0.9<br/>Учебная информация, не индивидуальная инвестиционная рекомендация.</footer>
    </main>
    <nav className="bottom-nav" aria-label="Основная навигация">{tabs.map(({id,label,Icon})=><button key={id} className={tab===id?'nav-item selected':'nav-item'} onClick={()=>nav(id)} aria-current={tab===id?'page':undefined}><span className="nav-icon"><Icon size={23} strokeWidth={tab===id?2.4:1.8}/></span><span>{label}</span></button>)}</nav>
    {notice&&<div className="toast" role="status">{notice}</div>}

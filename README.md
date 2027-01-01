@@ -2,7 +2,7 @@
 
 Open-source market literacy dashboard and paper-trading simulator.
 
-**Status:** v0.8 mobile beta — [installable OpenInvest Guide](https://openinvest-guide.plumpdandelion1024.chatgpt.site). The deployed PWA is documented in [mobile/](mobile/README.md); the root static prototype remains available. The latest source briefing is published by a scheduled GitHub Actions workflow. Trading prices are synthetic; no live stock or cryptocurrency execution prices are claimed.
+**Status:** v0.9 mobile beta — [installable OpenInvest Guide](https://openinvest-guide.plumpdandelion1024.chatgpt.site). The deployed PWA is documented in [mobile/](mobile/README.md); the root static prototype remains available. The latest source briefing is published by a scheduled GitHub Actions workflow. Trading prices are synthetic; no live stock or cryptocurrency execution prices are claimed.
 
 ## Why this project exists
 
