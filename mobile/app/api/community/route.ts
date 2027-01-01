@@ -1,4 +1,4 @@
-import {getChatGPTUser} from '@/app/chatgpt-auth';
+import {getSessionUser,secureOrigin} from '@/lib/invest/session';
 import {getDb} from '@/db';
 import {accounts,posts,reports} from '@/db/schema';
 import {and,desc,eq,sql} from 'drizzle-orm';
@@ -10,8 +10,8 @@ export async function GET(){try{
  return json({posts:list});
 }catch{return json({error:'Сообщество временно недоступно'},503);}}
 export async function POST(req:Request){try{
- const origin=req.headers.get('origin');if((origin&&new URL(origin).host!==new URL(req.url).host)||req.headers.get('sec-fetch-site')==='cross-site')return json({error:'Недопустимый запрос'},403);
- const user=await getChatGPTUser();if(!user)return json({error:'Войдите и активируйте демо-счёт'},401);
+ if(!secureOrigin(req))return json({error:'Недопустимый запрос'},403);
+ const user=await getSessionUser(req);if(!user)return json({error:'Войдите и активируйте демо-счёт'},401);
  const db=getDb();const registered=(await db.select().from(accounts).where(eq(accounts.id,user.userId)).limit(1))[0];if(!registered)return json({error:'Сначала активируйте демо-счёт'},403);
  const body:any=await req.json();
  if(body.action==='report'){

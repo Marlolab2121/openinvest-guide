@@ -1,37 +1,31 @@
-import { getChatGPTUser } from '@/app/chatgpt-auth';
+import { getSessionUser, secureOrigin, sessionJson } from '@/lib/invest/session';
 import { getDb } from '@/db';
-import { accounts, posts, reports } from '@/db/schema';
+import { accounts, posts, reports, credentials, sessions } from '@/db/schema';
 import { and,eq,sql } from 'drizzle-orm';
 import { newPortfolio, trade } from '@/lib/invest/core';
 import { strategies, applyStrategy } from '@/lib/invest/strategies';
 import demo from '@/data/demo.json';
 export const dynamic='force-dynamic';
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
-function safeOrigin(req:Request){let origin=req.headers.get('origin'); return (!origin || new URL(origin).host===new URL(req.url).host) && req.headers.get('sec-fetch-site')!=='cross-site';}
 async function account(id:string){return (await getDb().select().from(accounts).where(eq(accounts.id,id)).limit(1))[0];}
 function result(row:typeof accounts.$inferSelect | undefined){return row?{nickname:row.nickname,portfolio:JSON.parse(row.portfolio),createdAt:row.createdAt,version:row.version}:null;}
-export async function GET(){
+export async function GET(req:Request){
  try{
-  const user=await getChatGPTUser(); const db=getDb(); const count=(await db.select({n:sql<number>`count(*)`}).from(accounts))[0]?.n??0;
+  const user=await getSessionUser(req); const db=getDb(); const count=(await db.select({n:sql<number>`count(*)`}).from(credentials))[0]?.n??0;
   const row=user?await account(user.userId):undefined;
   return json({signedIn:!!user,account:result(row),count});
  }catch{return json({error:'Хранилище временно недоступно.'},503);}
 }
 export async function POST(req:Request){
  try{
-  if(!safeOrigin(req))return json({error:'Недопустимый источник запроса'},403);
-  const user=await getChatGPTUser(); if(!user)return json({error:'Войдите через ChatGPT'},401);
+  if(!secureOrigin(req))return json({error:'Недопустимый источник запроса'},403);
+  const user=await getSessionUser(req); if(!user)return json({error:'Войдите по email'},401);
   const body:any=await req.json(); const db=getDb();
   let row=await account(user.userId);
-  if(body.action==='register'){
-   if(body.consent!==true)return json({error:'Необходимо согласие на обработку данных'},400);
-   if(!row){let nickname='Инвестор '+crypto.randomUUID().slice(0,6).toUpperCase(); await db.insert(accounts).values({id:user.userId,email:user.email,nickname,portfolio:JSON.stringify(newPortfolio()),createdAt:Date.now(),version:0}).onConflictDoNothing();row=await account(user.userId);}
-   return json({account:result(row)});
-  }
   if(!row)return json({error:'Сначала активируйте демо-счёт'},403);
   if(body.action==='delete'){
-   await db.batch([db.delete(reports).where(eq(reports.userId,user.userId)),db.delete(posts).where(eq(posts.userId,user.userId)),db.delete(accounts).where(eq(accounts.id,user.userId))]);
-   return json({account:null});
+   await db.batch([db.delete(reports).where(eq(reports.userId,user.userId)),db.delete(posts).where(eq(posts.userId,user.userId)),db.delete(sessions).where(eq(sessions.accountId,user.userId)),db.delete(credentials).where(eq(credentials.accountId,user.userId)),db.delete(accounts).where(eq(accounts.id,user.userId))]);
+   return sessionJson({account:null});
   }
   if(body.version!==row.version)return json({error:'Данные изменились. Обновите счёт и повторите.'},409);
   let portfolio=JSON.parse(row.portfolio);

@@ -1,4 +1,4 @@
-# OpenInvest Guide — mobile beta 0.3
+# OpenInvest Guide — mobile beta 0.4
 
 **Public beta:** https://openinvest-guide.plumpdandelion1024.chatgpt.site
 
@@ -7,12 +7,12 @@ Install through Chrome → menu → Install app / Add to Home Screen. The mobile
 ## Architecture
 - React + Vinext mobile UI, five tabs, saved news/preferences in local storage.
 - GET /api/briefing retrieves the scheduled official-source JSON from this repository; falls back to a dated snapshot. Prices for virtual trading are explicitly synthetic.
-- Optional ChatGPT identity for account activation, D1 database (Drizzle migration). Email stored after consent; public posts use pseudonyms. Read-only news and market reference observations do not require authentication.
+- Independent email/password registration for the demo account, using PBKDF2-HMAC-SHA256 with a unique salt, 600,000 iterations, rate limits, secure HTTP-only session cookies and hashed session tokens in D1. No ChatGPT login is required. Confirmation emails and password recovery are not implemented yet; use a unique test password. Email stored after consent; public posts use pseudonyms. Read-only news and market reference observations do not require authentication.
 - Account route validates trades server-side, uses a version check for concurrent writes, and supports full account deletion. Community discussion supports posting, topic filters, rate limits and reports; no fabricated users.
 - The PWA caches static assets only and displays an offline page when navigation fails.
 - This is beta; authenticated portfolio and discussion workflows require real-device/account testing, comprehensive moderation, fuller privacy documents, broader translated financial briefs, licensed/permissioned market quote sources, and Android distribution testing.
 
-For self-hosting, use a compatible full-stack Cloudflare/Vinext setup, bind a D1 database as DB, apply the included migration, and replace the hosting-provided authentication with a trusted identity provider. The deployed Site uses platform-controlled authentication; do not emulate trusted headers from the public Internet. This mirror is not a standalone production installer.
+For self-hosting, use a compatible full-stack Cloudflare/Vinext setup, bind a D1 database as DB and apply the included migrations. The independent email/password flow does not use platform identity headers. This mirror is not a standalone production installer. The v0.4 beta includes thematic AI-generated news illustrations (not documentary photographs), richer dashboard modules, instrument symbols and a floating bottom navigation. Before wider launch: verified email delivery, account recovery, independent hosting and regional access tests. The test Worker verified registration, virtual trade, logout, login, persistence and deletion against an isolated D1 database.
 
 ## Google Play roadmap
 
