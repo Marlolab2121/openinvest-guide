@@ -1,0 +1,11 @@
+import {readFileSync} from "node:fs";
+import {digest} from "./core.js";
+const data=JSON.parse(readFileSync(process.argv[2]||"data/demo.json","utf8"));
+const d=digest(data);
+console.log("# OpenInvest Guide — market digest\n");
+console.log("Mode: "+d.mode+" | Snapshot: "+d.asOf+"\n");
+console.log("## Top movers\n");
+for(const a of d.movers) console.log("- "+a.symbol+": "+(a.change>=0?"+":"")+a.change.toFixed(2)+"% ("+a.source+")");
+console.log("\n## Headlines\n");
+for(const n of d.news) console.log("- "+n.title+" — "+n.summary+" ("+n.source+")"+(n.url?" "+n.url:""));
+console.log("\nEducational only. Not investment advice.");
