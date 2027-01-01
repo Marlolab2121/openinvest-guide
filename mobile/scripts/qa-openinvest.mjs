@@ -1,0 +1,55 @@
+import { Miniflare } from 'miniflare';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const root='dist/server';
+const modules=[{type:'ESModule',path:root+'/index.js'}];
+for(const filename of await fs.readdir(root,{recursive:true}))if(filename!=='index.js'&&/\.(?:js|mjs)$/.test(filename))modules.push({type:'ESModule',path:root+'/'+filename});
+const mf=new Miniflare({modules,modulesRoot:root,compatibilityDate:'2026-05-15',compatibilityFlags:['nodejs_compat'],d1Databases:{DB:'oi-qa'},d1Persist:false});
+const host='https://openinvest.test';const api=async(path,body,cookie,origin=host)=>{const headers=new Headers({Origin:origin,'Content-Type':'application/json','Cf-Connecting-IP':'192.0.2.1'});if(cookie)headers.set('Cookie',cookie);return mf.dispatchFetch(host+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});};
+const check=async(path,body,cookie,expected=200,origin=host)=>{const r=await api(path,body,cookie,origin);assert.equal(r.status,expected,path+' '+JSON.stringify(body));return {r,data:await r.json()}};
+try{
+ const db=await mf.getD1Database('DB');
+ for(const f of (await fs.readdir('drizzle')).filter(x=>x.endsWith('.sql')).sort()){let sql=await fs.readFile('drizzle/'+f,'utf8');for(const stmt of sql.split('--> statement-breakpoint').map(x=>x.trim()).filter(Boolean))await db.prepare(stmt).run();}
+ const snapshot=JSON.parse(await fs.readFile('data/briefing.json','utf8')), ru=JSON.parse(await fs.readFile('data/news-ru.json','utf8'));
+ const current=Object.values(snapshot.sources).flatMap(x=>x.news||[]);
+ assert.equal(current.length,60);for(const n of current){const item=ru.items[n.url];assert.ok(item&&[item.title,item.summary,item.context].every(v=>typeof v==='string'&&/[а-яё]/i.test(v)));}
+ const manifest=JSON.parse(await fs.readFile('public/manifest.webmanifest','utf8'));assert.equal(manifest.icons.some(x=>x.purpose==='maskable'),true);for(const i of manifest.icons)assert.ok((await fs.stat('public'+i.src.split('?')[0])).size>0);
+ console.log('PASS 1 — 60 Russian articles, original source mapping, manifest icons');
+ let {data}=await check('/api/account');assert.equal(data.signedIn,false);assert.equal(data.count,0);
+ await check('/api/account',{action:'trade',symbol:'AAPL',side:'buy',quantity:1,version:0},undefined,401);
+ await check('/api/community');await check('/api/community',{action:'post',topic:'Общее',body:'test'},undefined,401);
+ console.log('PASS 2 — guest browsing, protected writes');
+ await check('/api/auth',{action:'register',email:'qa@example.test',password:'short',consent:true},undefined,400);
+ await check('/api/auth',{action:'register',email:'qa@example.test',password:'TestOnly-Long-Passphrase-98432',consent:false},undefined,400);
+ let {r}=await check('/api/auth',{action:'register',email:'qa@example.test',password:'TestOnly-Long-Passphrase-98432',consent:true},undefined,201);const cookie=r.headers.get('set-cookie').split(';')[0];
+ assert.match(r.headers.get('set-cookie'),/HttpOnly/i);assert.match(r.headers.get('set-cookie'),/Secure/i);
+ await check('/api/auth',{action:'register',email:'qa@example.test',password:'TestOnly-Long-Passphrase-98432',consent:true},undefined,400);
+ console.log('PASS 3 — email validation, consent, duplicate accounts, secure cookies');
+ ({data}=await check('/api/account',undefined,cookie));let v=data.account.version;assert.equal(data.account.portfolio.cash,100000);
+ await check('/api/account',{action:'trade',symbol:'AAPL',side:'buy',quantity:99999999,version:v},cookie,400);
+ await check('/api/account',{action:'trade',symbol:'AAPL',side:'sell',quantity:1,version:v},cookie,400);
+ ({data}=await check('/api/account',{action:'trade',symbol:'AAPL',side:'buy',quantity:1,version:v},cookie));assert.equal(data.account.portfolio.positions.AAPL.quantity,1);
+ await check('/api/account',{action:'trade',symbol:'AAPL',side:'buy',quantity:1,version:v},cookie,409);
+ console.log('PASS 4 — virtual trade, insufficient funds/assets, concurrency');
+ v=data.account.version;({data}=await check('/api/account',{action:'strategy',id:'balanced',version:v},cookie));assert.ok(data.account.portfolio.cash>=0);assert.notEqual(Object.keys(data.account.portfolio.positions).length,0);
+ v=data.account.version;({data}=await check('/api/account',{action:'reset',version:v},cookie));assert.equal(data.account.portfolio.cash,100000);
+ console.log('PASS 5 — strategy model and account reset');
+ await check('/api/community',{action:'post',topic:'Общее',body:'bad https://example.test'},cookie,400);
+ await check('/api/community',{action:'post',topic:'Общее',body:'Тестовая публикация QA в изолированной базе'},cookie);
+ await check('/api/community',{action:'post',topic:'Общее',body:'Повтор'},cookie,429);
+ ({data}=await check('/api/community'));assert.equal(data.posts.length,1);assert.equal('email' in data.posts[0],false);
+ await check('/api/community',{action:'report',id:data.posts[0].id},cookie,400);
+ console.log('PASS 6 — community posting, anti-spam, no email leakage, report validation');
+ await check('/api/account',{action:'reset',version:0},cookie,403,'https://unrelated.test');
+ await check('/api/auth',{action:'logout'},cookie);
+ ({data}=await check('/api/account',undefined,cookie));assert.equal(data.signedIn,false);
+ await check('/api/auth',{action:'login',email:'qa@example.test',password:'Wrong-Password-9876'},undefined,401);
+ ({r}=await check('/api/auth',{action:'login',email:'qa@example.test',password:'TestOnly-Long-Passphrase-98432'}));const cookie2=r.headers.get('set-cookie').split(';')[0];
+ ({data}=await check('/api/account',undefined,cookie2));assert.equal(data.account.portfolio.cash,100000);
+ console.log('PASS 7 — origin, logout, incorrect credentials, login persistence');
+ await check('/api/account',{action:'delete'},cookie2);({data}=await check('/api/account'));assert.equal(data.count,0);({data}=await check('/api/community'));assert.equal(data.posts.length,0);
+ console.log('PASS 8 — deletion removes account and community data');
+ const {data:brief}=await check('/api/briefing');
+ assert.equal(brief.briefing.schema,1);assert.ok(Object.keys(brief.localized).length>=60);
+ console.log('PASS 9 — briefing endpoint supplies Russian editorial with bundled fallback');
+}finally{await mf.dispose();}
