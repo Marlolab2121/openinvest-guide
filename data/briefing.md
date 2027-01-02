@@ -1,6 +1,6 @@
 # OpenInvest Guide — official-source daily briefing
 
-Generated: 2027-01-01T14:55:42.297857+00:00
+Generated: 2027-01-02T07:05:29.516843+00:00
 
 Official reference observations for education only. Not live quotes or investment advice. Equity and crypto market prices are not included yet.
 
