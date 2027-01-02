@@ -1,0 +1,9 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1115"><title>OpenInvest — восстановление</title><style>body{margin:0;background:#0b1115;color:#eaf1f1;font:16px/1.5 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}main{box-sizing:border-box;width:min(100%,470px);padding:28px}h1{font-size:27px;margin:17px 0 7px}p{color:#b4c1c1}button,a{display:block;box-sizing:border-box;width:100%;border:0;font:650 16px system-ui;color:#101916;background:#9bd3ac;padding:15px;text-decoration:none;text-align:center;border-radius:14px;margin-top:15px;cursor:pointer}a{background:#1b292e;color:#d9e7e1}small{color:#aab8b8}</style></head><body><main><h1>Восстановление OpenInvest</h1><p>Удалим только технический кэш приложения, если он мешает запуску после обновления. Портфель, аккаунт, закладки и настройки останутся.</p><button id="recover">Восстановить и открыть</button><a href="/">Открыть без восстановления</a><p id="status" role="status"></p><small>Если сайт не открывается и в Chrome, проверьте интернет и пришлите нам сообщение об ошибке.</small></main><script>
+document.getElementById('recover').addEventListener('click',async function(){
+  this.disabled=true;document.getElementById('status').textContent='Обновляем технические файлы…';
+  try{if('serviceWorker' in navigator){const regs=await navigator.serviceWorker.getRegistrations();await Promise.allSettled(regs.filter(r=>[r.active,r.waiting,r.installing].some(w=>w && new URL(w.scriptURL).pathname==='/sw.js')).map(r=>r.unregister()));}}catch{}
+  try{if('caches' in window){const keys=await caches.keys();await Promise.allSettled(keys.filter(k=>k.startsWith('openinvest-')).map(k=>caches.delete(k)));}}catch{}
+  try{localStorage.removeItem('oi-public-briefing');}catch{}
+  location.replace('/?recovered=1');
+});
+</script></body></html>

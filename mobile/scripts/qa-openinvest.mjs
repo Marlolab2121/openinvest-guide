@@ -10,6 +10,12 @@ const check=async(path,body,cookie,expected=200,origin=host)=>{const r=await api
 try{
  const db=await mf.getD1Database('DB');
  for(const f of (await fs.readdir('drizzle')).filter(x=>x.endsWith('.sql')).sort()){let sql=await fs.readFile('drizzle/'+f,'utf8');for(const stmt of sql.split('--> statement-breakpoint').map(x=>x.trim()).filter(Boolean))await db.prepare(stmt).run();}
+ const home=await mf.dispatchFetch(host+'/',{headers:{Accept:'text/html'}});
+ assert.equal(home.status,200,'Public launch must succeed without session');
+ const html=await home.text();assert.match(html,/OpenInvest Guide/);assert.match(html,/Обзор рынка/);assert.match(html,/manifest\.webmanifest/);
+ const installed=await mf.dispatchFetch(host+'/?recovered=1',{headers:{Accept:'text/html'}});
+ assert.equal(installed.status,200,'Recovery URL must launch without session');
+ console.log('PASS 0 — server-rendered guest launch and recovery URL');
  const snapshot=JSON.parse(await fs.readFile('data/briefing.json','utf8')), ru=JSON.parse(await fs.readFile('data/news-ru.json','utf8'));
  const current=Object.values(snapshot.sources).flatMap(x=>x.news||[]);
  assert.equal(current.length,60);for(const n of current){const item=ru.items[n.url];assert.ok(item&&[item.title,item.summary,item.context].every(v=>typeof v==='string'&&/[а-яё]/i.test(v)));}
